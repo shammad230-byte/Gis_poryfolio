@@ -14,7 +14,14 @@ st.set_page_config(
 
 BASE_DIR = Path(__file__).resolve().parent
 ASSETS_DIR = BASE_DIR / "assets"
-
+ATLAS_MAPS = [
+    {"file": "Topographic.jpg", "title_ar": "الخريطة الطبوغرافية", "title_en": "Topographic Map", "desc_ar": "تضاريس مصر.", "desc_en": "Egypt terrain."},
+    {"file": "Geological_formations.jpg", "title_ar": "التكوينات الجيولوجية", "title_en": "Geological Formations", "desc_ar": "الطبقات الجيولوجية.", "desc_en": "Geological layers."},
+    {"file": "soil type.jpg", "title_ar": "أنواع التربة", "title_en": "Soil Types", "desc_ar": "تصنيف التربة.", "desc_en": "Soil types."},
+    {"file": "rain.jpg", "title_ar": "الأمطار", "title_en": "Rainfall", "desc_ar": "توزيع الأمطار.", "desc_en": "Rainfall distribution."},
+    {"file": "Tempreture.jpg", "title_ar": "الحرارة", "title_en": "Temperature", "desc_ar": "درجات الحرارة.", "desc_en": "Temperature patterns."},
+    {"file": "Pressure.jpg", "title_ar": "الضغط الجوي", "title_en": "Atmospheric Pressure", "desc_ar": "الضغط الجوي.", "desc_en": "Atmospheric pressure."}
+]
 PROFILE = {
     "name_en": "Salma Ibrahim",
     "name_ar": "سلمى إبراهيم",
