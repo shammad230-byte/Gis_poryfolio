@@ -1,7 +1,10 @@
 streamlit
-pillow
-pandas
 numpy
+pandas
 plotly
-scipy
+pillow
 openpyxl
+folium
+streamlit-folium
+scipy
+matplotlib
