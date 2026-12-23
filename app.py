@@ -82,7 +82,7 @@ with st.expander("عرض كود الأداة" if is_ar else "View Toolbox Code")
     if TOOLBOX_PATH.exists():
         st.code(TOOLBOX_PATH.read_text(encoding="utf-8", errors="replace"), language="python")
     else:
-        st.info("سيظهر الكود هنا فور رفع الملف." if is_ar else "Code will appear once uploaded.")S
+        st.info("سيظهر الكود هنا فور رفع الملف." if is_ar else "Code will appear once uploaded.")
 ATLAS_MAPS = [
     {
         "file": "Topographic.png",
