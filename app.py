@@ -14,20 +14,14 @@ st.set_page_config(
 
 BASE_DIR = Path(__file__).resolve().parent
 ASSETS_DIR = BASE_DIR / "assets"
-ATLAS_MAPS = [
-    {"file": "Topographic.jpg", "title_ar": "الخريطة الطبوغرافية", "title_en": "Topographic Map", "desc_ar": "تضاريس مصر.", "desc_en": "Egypt terrain."},
-    {"file": "Geological_formations.jpg", "title_ar": "التكوينات الجيولوجية", "title_en": "Geological Formations", "desc_ar": "الطبقات الجيولوجية.", "desc_en": "Geological layers."},
-    {"file": "soil type.jpg", "title_ar": "أنواع التربة", "title_en": "Soil Types", "desc_ar": "تصنيف التربة.", "desc_en": "Soil types."},
-    {"file": "rain.jpg", "title_ar": "الأمطار", "title_en": "Rainfall", "desc_ar": "توزيع الأمطار.", "desc_en": "Rainfall distribution."},
-    {"file": "Tempreture.jpg", "title_ar": "الحرارة", "title_en": "Temperature", "desc_ar": "درجات الحرارة.", "desc_en": "Temperature patterns."},
-    {"file": "Pressure.jpg", "title_ar": "الضغط الجوي", "title_en": "Atmospheric Pressure", "desc_ar": "الضغط الجوي.", "desc_en": "Atmospheric pressure."}
-]
+TOOLBOX_DIR = BASE_DIR / "toolbox"
+
 PROFILE = {
     "name_en": "Salma Ibrahim",
     "name_ar": "سلمى إبراهيم",
     "role_en": "GIS, Remote Sensing & Surveying",
     "role_ar": "نظم المعلومات الجغرافية والاستشعار عن بعد والمساحة",
-    "github": "https://github.com/",
+    "github": "https://github.com/shammad230-byte/Gis_poryfolio",
     "linkedin": "https://www.linkedin.com/",
     "email": "mailto:you@example.com",
 }
@@ -39,6 +33,9 @@ PROJECTS = [
         "stack": "ArcGIS Pro • DEM • Cartography",
         "summary_en": "Topography, geology, soil, rainfall, temperature, and pressure layouts.",
         "summary_ar": "خرائط الطبوغرافيا، الجيولوجيا، التربة، الأمطار، الحرارة، والضغط الجوي.",
+        "details_en": "Full cartographic layouts covering DEM clipping, hillshade, aspect, geomorphology, and climate surfaces.",
+        "details_ar": "إخراج خرائطي متكامل يشمل قص DEM، الظلال التضاريسية، الاتجاه، الجيومورفولوجيا، وتوزيعات المناخ.",
+        "github_url": "https://github.com/shammad230-byte/Gis_poryfolio",
     },
     {
         "title_en": "ArcPy Python Toolbox & Geodatabase Automation",
@@ -46,6 +43,9 @@ PROJECTS = [
         "stack": "Python • arcpy • OOP • .pyt",
         "summary_en": "Custom geoprocessing tools, domains, and structured spatial editing pipelines.",
         "summary_ar": "أدوات معالجة مخصصة، نطاقات سمات، ومسارات تحرير مكانية منظمة.",
+        "details_en": "Custom .pyt toolbox automating geodatabase creation, schema checks, and repeatable spatial edits.",
+        "details_ar": "صندوق أدوات .pyt لأتمتة إنشاء قواعد البيانات الجغرافية وفحص البنية وتنفيذ التعديلات المكانية.",
+        "github_url": "https://github.com/shammad230-byte/Gis_poryfolio",
     },
     {
         "title_en": "Satellite Imagery & Change Monitoring",
@@ -53,80 +53,64 @@ PROJECTS = [
         "stack": "ENVI • Imagery • Plotly",
         "summary_en": "Mosaicking, spectral subsetting, supervised classification, and trend reports.",
         "summary_ar": "موزاييك المرئيات، الاقتطاع الطيفي، التصنيف الموجّه، وتقارير الاتجاه.",
+        "details_en": "ENVI mosaic workflows, spectral subsetting, supervised classification, and interactive Plotly summaries.",
+        "details_ar": "موزاييك في ENVI، اقتطاع طيفي، تصنيف موجّه، وتقارير تفاعلية عبر Plotly.",
+        "github_url": "https://github.com/shammad230-byte/Gis_poryfolio",
     },
 ]
-from pathlib import Path
 
-TOOLBOX_PATH = Path("toolbox/your_toolbox.pyt")  # غيّري الاسم لاسم ملفك
-
-st.markdown("### " + ("أداة ArcGIS Python Toolbox (.pyt)" if is_ar else "ArcGIS Python Toolbox (.pyt)"))
-st.write(
-    "أداة مخصصة لأتمتة التحليل المكاني والعمل داخل ArcGIS Pro (تُشغَّل محليًا وليس عبر المتصفح)."
-    if is_ar
-    else "Custom ArcGIS Pro Python Toolbox for spatial automation (run locally, not in-browser)."
-)
-
-# زر تحميل مباشر للملف
-if TOOLBOX_PATH.exists():
-    st.download_button(
-        label="تحميل ملف Toolbox (.pyt)" if is_ar else "Download Toolbox (.pyt)",
-        data=TOOLBOX_PATH.read_bytes(),
-        file_name=TOOLBOX_PATH.name,
-        mime="text/x-python",
-    )
-else:
-    st.caption("ارفع ملف .pyt داخل مجلد toolbox/ على GitHub لتفعيل التحميل المباشر." if is_ar else "Upload the .pyt file to toolbox/ on GitHub to enable download.")
-
-# عرض الكود للقراءة فقط (اختياري)
-with st.expander("عرض كود الأداة" if is_ar else "View Toolbox Code"):
-    if TOOLBOX_PATH.exists():
-        st.code(TOOLBOX_PATH.read_text(encoding="utf-8", errors="replace"), language="python")
-    else:
-        st.info("سيظهر الكود هنا فور رفع الملف." if is_ar else "Code will appear once uploaded.")
 ATLAS_MAPS = [
     {
-        "file": "Topographic.png",
+        "file": "Topographic.jpg",
+        "fallback_file": "Topographic.png",
         "title_en": "Topographic Map",
         "title_ar": "الخريطة الطبوغرافية",
         "desc_en": "Elevation and relief layout of Egypt.",
         "desc_ar": "توزيع الارتفاعات والمظاهر التضاريسية.",
     },
     {
-        "file": "Geological_formations.png",
+        "file": "Geological_formations.jpg",
+        "fallback_file": "Geological_formations.png",
         "title_en": "Geological Formations",
         "title_ar": "التكوينات الجيولوجية",
         "desc_en": "Lithological units and geological structure.",
         "desc_ar": "الوحدات الصخرية والتركيب الجيولوجي.",
     },
     {
-        "file": "soil type.png",
+        "file": "soil type.jpg",
+        "fallback_file": "soil type.png",
         "title_en": "Soil Types",
         "title_ar": "أنواع التربة",
         "desc_en": "Spatial distribution of major soil classes.",
         "desc_ar": "التوزيع المكاني لأنواع التربة الرئيسية.",
     },
     {
-        "file": "rain.png",
+        "file": "rain.jpg",
+        "fallback_file": "rain.png",
         "title_en": "Rainfall Distribution",
         "title_ar": "توزيع الأمطار",
         "desc_en": "Precipitation patterns across the study area.",
         "desc_ar": "أنماط التساقط المطري عبر المناطق.",
     },
     {
-        "file": "Tempreture.png",
+        "file": "Tempreture.jpg",
+        "fallback_file": "Tempreture.png",
         "title_en": "Temperature Map",
         "title_ar": "خريطة الحرارة",
         "desc_en": "Thermal variation and climate gradient.",
         "desc_ar": "التباين الحراري والتدرج المناخي.",
     },
     {
-        "file": "Pressure.png",
+        "file": "Pressure.jpg",
+        "fallback_file": "Pressure.png",
         "title_en": "Atmospheric Pressure",
         "title_ar": "الضغط الجوي",
         "desc_en": "Surface pressure distribution map.",
         "desc_ar": "خريطة توزيع الضغط الجوي.",
     },
 ]
+
+
 def show_map(source, caption: str, max_width: int = 1600):
     with Image.open(source) as img:
         img = img.convert("RGB")
@@ -134,6 +118,21 @@ def show_map(source, caption: str, max_width: int = 1600):
             ratio = max_width / img.width
             img = img.resize((max_width, int(img.height * ratio)), Image.Resampling.LANCZOS)
         st.image(img, caption=caption, use_container_width=True)
+
+
+def resolve_map_file(item: dict) -> Path | None:
+    primary = ASSETS_DIR / item["file"]
+    if primary.exists():
+        return primary
+    fallback = ASSETS_DIR / item.get("fallback_file", "")
+    if item.get("fallback_file") and fallback.exists():
+        return fallback
+    return None
+
+
+if "is_ar" not in st.session_state:
+    st.session_state.is_ar = True
+
 st.markdown(
     """
     <style>
@@ -163,16 +162,6 @@ st.markdown(
         padding: 18px 20px;
         margin-bottom: 14px;
       }
-      selected = st.selectbox(
-    "اختر مشروعًا لعرض التفاصيل" if is_ar else "Select a project for details",
-    [p["title"] for p in PROJECTS],
-)
-proj = next((p for p in PROJECTS if p["title"] == selected), PROJECTS[0])
-
-st.markdown(f"### {proj['title']}")
-st.write(proj["details"])
-if proj.get("github_url"):
-    st.link_button("فتح على GitHub" if is_ar else "Open on GitHub", proj["github_url"])
       .tag {
         display: inline-block;
         font-size: 12px;
@@ -195,8 +184,13 @@ if proj.get("github_url"):
 )
 
 with st.sidebar:
-    lang = st.radio("Language / اللغة", ["العربية", "English"], horizontal=True)
-    is_ar = lang == "العربية"
+    lang = st.radio(
+        "Language / اللغة",
+        ["العربية", "English"],
+        index=0 if st.session_state.is_ar else 1,
+        horizontal=True,
+    )
+    st.session_state.is_ar = lang == "العربية"
     mode = st.radio(
         "Mode / الوضع",
         ["Simple", "Advanced"],
@@ -206,7 +200,7 @@ with st.sidebar:
     st.markdown(f"[GitHub]({PROFILE['github']}) • [LinkedIn]({PROFILE['linkedin']})")
     st.caption(PROFILE["email"].replace("mailto:", ""))
 
-is_ar = lang == "العربية"
+is_ar = st.session_state.is_ar
 name = PROFILE["name_ar"] if is_ar else PROFILE["name_en"]
 role = PROFILE["role_ar"] if is_ar else PROFILE["role_en"]
 
@@ -261,6 +255,47 @@ for col, p in zip(cols, PROJECTS):
             unsafe_allow_html=True,
         )
 
+titles = [p["title_ar"] if is_ar else p["title_en"] for p in PROJECTS]
+selected_title = st.selectbox(
+    "اختر مشروعًا لعرض التفاصيل" if is_ar else "Select a project for details",
+    titles,
+)
+selected_idx = titles.index(selected_title)
+proj = PROJECTS[selected_idx]
+st.markdown(f"#### {selected_title}")
+st.write(proj["details_ar"] if is_ar else proj["details_en"])
+if proj.get("github_url"):
+    st.link_button("فتح على GitHub" if is_ar else "Open on GitHub", proj["github_url"])
+
+st.divider()
+
+st.markdown("### " + ("أداة ArcGIS Python Toolbox (.pyt)" if is_ar else "ArcGIS Python Toolbox (.pyt)"))
+st.write(
+    "أداة مخصصة لأتمتة التحليل المكاني والعمل داخل ArcGIS Pro (تُشغَّل محليًا وليس عبر المتصفح)."
+    if is_ar
+    else "Custom ArcGIS Pro Python Toolbox for spatial automation (run locally, not in-browser)."
+)
+
+toolbox_files = sorted(TOOLBOX_DIR.glob("*.pyt")) if TOOLBOX_DIR.exists() else []
+if toolbox_files:
+    toolbox_path = toolbox_files[0]
+    st.download_button(
+        label="تحميل ملف Toolbox (.pyt)" if is_ar else "Download Toolbox (.pyt)",
+        data=toolbox_path.read_bytes(),
+        file_name=toolbox_path.name,
+        mime="text/x-python",
+    )
+    with st.expander("عرض كود الأداة" if is_ar else "View Toolbox Code"):
+        st.code(toolbox_path.read_text(encoding="utf-8", errors="replace"), language="python")
+else:
+    st.caption(
+        "ارفع ملف .pyt داخل مجلد toolbox/ على GitHub لتفعيل التحميل المباشر."
+        if is_ar
+        else "Upload the .pyt file to toolbox/ on GitHub to enable download."
+    )
+    with st.expander("عرض كود الأداة" if is_ar else "View Toolbox Code"):
+        st.info("سيظهر الكود هنا فور رفع الملف." if is_ar else "Code will appear once uploaded.")
+
 st.markdown("### " + ("معرض خرائط أطلس مصر الطبيعية" if is_ar else "Atlas of Egypt Showcase"))
 atlas_uploads = st.file_uploader(
     "رفع صور خرائط للمعاينة الفورية (اختياري)" if is_ar else "Upload map images for live preview (optional)",
@@ -274,14 +309,15 @@ if atlas_uploads:
         with up_cols[idx % len(up_cols)]:
             show_map(img_file, img_file.name)
 else:
+    for i in range(0, len(ATLAS_MAPS), 3):
         row_items = ATLAS_MAPS[i : i + 3]
         map_cols = st.columns(len(row_items))
         for col, item in zip(map_cols, row_items):
-            img_path = ASSETS_DIR / item["file"]
+            img_path = resolve_map_file(item)
             item_title = item["title_ar"] if is_ar else item["title_en"]
             item_desc = item["desc_ar"] if is_ar else item["desc_en"]
             with col:
-                if img_path.exists():
+                if img_path is not None:
                     show_map(img_path, item_title)
                 else:
                     st.markdown(
