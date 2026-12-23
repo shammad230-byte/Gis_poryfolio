@@ -55,7 +55,34 @@ PROJECTS = [
         "summary_ar": "موزاييك المرئيات، الاقتطاع الطيفي، التصنيف الموجّه، وتقارير الاتجاه.",
     },
 ]
+from pathlib import Path
 
+TOOLBOX_PATH = Path("toolbox/your_toolbox.pyt")  # غيّري الاسم لاسم ملفك
+
+st.markdown("### " + ("أداة ArcGIS Python Toolbox (.pyt)" if is_ar else "ArcGIS Python Toolbox (.pyt)"))
+st.write(
+    "أداة مخصصة لأتمتة التحليل المكاني والعمل داخل ArcGIS Pro (تُشغَّل محليًا وليس عبر المتصفح)."
+    if is_ar
+    else "Custom ArcGIS Pro Python Toolbox for spatial automation (run locally, not in-browser)."
+)
+
+# زر تحميل مباشر للملف
+if TOOLBOX_PATH.exists():
+    st.download_button(
+        label="تحميل ملف Toolbox (.pyt)" if is_ar else "Download Toolbox (.pyt)",
+        data=TOOLBOX_PATH.read_bytes(),
+        file_name=TOOLBOX_PATH.name,
+        mime="text/x-python",
+    )
+else:
+    st.caption("ارفع ملف .pyt داخل مجلد toolbox/ على GitHub لتفعيل التحميل المباشر." if is_ar else "Upload the .pyt file to toolbox/ on GitHub to enable download.")
+
+# عرض الكود للقراءة فقط (اختياري)
+with st.expander("عرض كود الأداة" if is_ar else "View Toolbox Code"):
+    if TOOLBOX_PATH.exists():
+        st.code(TOOLBOX_PATH.read_text(encoding="utf-8", errors="replace"), language="python")
+    else:
+        st.info("سيظهر الكود هنا فور رفع الملف." if is_ar else "Code will appear once uploaded.")S
 ATLAS_MAPS = [
     {
         "file": "Topographic.png",
@@ -136,6 +163,16 @@ st.markdown(
         padding: 18px 20px;
         margin-bottom: 14px;
       }
+      selected = st.selectbox(
+    "اختر مشروعًا لعرض التفاصيل" if is_ar else "Select a project for details",
+    [p["title"] for p in PROJECTS],
+)
+proj = next((p for p in PROJECTS if p["title"] == selected), PROJECTS[0])
+
+st.markdown(f"### {proj['title']}")
+st.write(proj["details"])
+if proj.get("github_url"):
+    st.link_button("فتح على GitHub" if is_ar else "Open on GitHub", proj["github_url"])
       .tag {
         display: inline-block;
         font-size: 12px;
@@ -159,6 +196,7 @@ st.markdown(
 
 with st.sidebar:
     lang = st.radio("Language / اللغة", ["العربية", "English"], horizontal=True)
+    is_ar = lang == "العربية"
     mode = st.radio(
         "Mode / الوضع",
         ["Simple", "Advanced"],
